@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar — Barbearia do Rafa (demonstração VagaCheia)</title>
+<meta name="description" content="Página pública de agendamento de demonstração do VagaCheia: escolha serviço, profissional e horário.">
+<style>
+:root{--bg:#0f1419;--card:#171f28;--ink:#f2f5f8;--mut:#9fb0c0;--acc:#ffb020;--acc2:#22c55e;--line:#26323f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 48px}
+header{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.25rem}.logo span{color:var(--acc)}
+a{color:var(--acc)}
+.demo{display:inline-block;background:#3a2c07;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700}
+h1{font-size:1.7rem;margin:14px 0 4px}.mut{color:var(--mut)}
+.passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.passo h2{font-size:1.05rem;margin:0 0 12px}
+.opcoes{display:flex;flex-wrap:wrap;gap:10px}
+.op{padding:12px 16px;border-radius:10px;border:1px solid var(--line);background:#0c1117;color:var(--ink);cursor:pointer;font-size:1rem;min-height:48px}
+.op small{display:block;color:var(--mut);font-size:.85rem}
+.op.sel{border-color:var(--acc);background:#2a2108;font-weight:700}
+.op:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+label.f{display:block;color:var(--mut);font-size:.95rem;margin-top:12px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1117;color:var(--ink);font-size:1rem;margin-top:4px}
+.btn{display:block;width:100%;background:var(--acc);color:#1a1200;font-weight:700;padding:16px;border-radius:10px;border:0;cursor:pointer;font-size:1.05rem;margin-top:20px}
+.btn:disabled{opacity:.5}
+.ok{background:#12261a;border:1px solid #1f4d33;border-radius:12px;padding:20px;margin-top:20px}
+.erro{background:#2a1414;border:1px solid #5b2626;border-radius:12px;padding:16px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Vaga<span>Cheia</span></div><a href="/">← voltar</a></header>
+<span class="demo">DEMONSTRAÇÃO</span>
+<h1>Barbearia do Rafa</h1>
+<p class="mut">Centro · Rio das Ostras/RJ · seg a sáb, 9h às 19h<br>Esta é a página que o cliente do salão usa para agendar sozinho. Teste agora: o agendamento salva de verdade e aparece no <a href="/painel">painel do lojista</a>.</p>
+
+<div class="passo"><h2>1. Qual serviço?</h2><div class="opcoes" id="servicos"></div></div>
+<div class="passo"><h2>2. Com quem?</h2><div class="opcoes" id="profissionais"></div></div>
+<div class="passo"><h2>3. Qual dia?</h2><div class="opcoes" id="dias"></div></div>
+<div class="passo"><h2>4. Qual horário?</h2><div class="opcoes" id="horas"><p class="mut">Escolha o dia primeiro.</p></div></div>
+<div class="passo"><h2>5. Seus dados</h2>
+  <label class="f">Seu nome<input id="nome" maxlength="80" autocomplete="name" placeholder="Ex.: Wesley"></label>
+  <label class="f">WhatsApp (com DDD)<input id="whatsapp" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(22) 99999-9999"></label>
+  <p class="mut" style="font-size:.9rem">No produto real, é para esse WhatsApp que vai o lembrete automático na véspera, com botão de confirmar ou remarcar. Na demonstração, nenhum WhatsApp é enviado.</p>
+</div>
+<button class="btn" id="confirmar">Confirmar agendamento</button>
+<div id="msg"></div>
+</div>
+
+<script>
+const SERVICOS=[['Corte','R$ 40 · 40 min'],['Corte + Barba','R$ 65 · 1h'],['Barba','R$ 30 · 30 min'],['Sobrancelha','R$ 15 · 15 min']];
+const PROFS=['Rafa','Diego','Qualquer um'];
+const HORAS=['09:00','09:40','10:20','11:00','13:00','13:40','14:20','15:00','15:40','16:20','17:00','17:40','18:20'];
+const sel={servico:null,profissional:null,data:null,hora:null};
+let ocupados=[];
+
+function grupo(id,itens,chave,rotulo){
+  const el=document.getElementById(id);el.innerHTML='';
+  itens.forEach(it=>{
+    const valor=Array.isArray(it)?it[0]:it;
+    const b=document.createElement('button');b.className='op';b.type='button';
+    b.innerHTML=valor+(Array.isArray(it)&&it[1]?'<small>'+it[1]+'</small>':'');
+    if(rotulo)b.innerHTML=rotulo(valor);
+    if(sel[chave]===valor)b.classList.add('sel');
+    b.onclick=()=>{sel[chave]=valor;if(chave==='data'||chave==='profissional')sel.hora=null;render();};
+    el.appendChild(b);
+  });
+}
+function proximosDias(){
+  const dias=[],hoje=new Date();
+  for(let i=0;dias.length<7&&i<14;i++){
+    const d=new Date(hoje);d.setDate(hoje.getDate()+i);
+    if(d.getDay()===0)continue; // domingo fechado
+    dias.push(d.toISOString().slice(0,10));
+  }
+  return dias;
+}
+function rotuloDia(iso){
+  const d=new Date(iso+'T12:00:00');
+  const nome=d.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+  return nome+'<small>'+d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+'</small>';
+}
+function render(){
+  grupo('servicos',SERVICOS,'servico');
+  grupo('profissionais',PROFS,'profissional');
+  grupo('dias',proximosDias(),'data',rotuloDia);
+  const el=document.getElementById('horas');
+  if(!sel.data){el.innerHTML='<p class="mut">Escolha o dia primeiro.</p>';return;}
+  el.innerHTML='';
+  HORAS.forEach(h=>{
+    const ocupado=sel.profissional&&sel.profissional!=='Qualquer um'&&
+      ocupados.some(a=>a.profissional===sel.profissional&&a.data===sel.data&&a.hora===h);
+    const b=document.createElement('button');b.className='op';b.type='button';b.textContent=h;
+    if(ocupado){b.disabled=true;b.title='Horário ocupado';}
+    if(sel.hora===h)b.classList.add('sel');
+    b.onclick=()=>{sel.hora=h;render();};
+    el.appendChild(b);
+  });
+}
+fetch('/api/agendamentos').then(r=>r.json()).then(d=>{ocupados=d.agendamentos||[];render();}).catch(()=>render());
+render();
+
+document.getElementById('confirmar').addEventListener('click',async()=>{
+  const msg=document.getElementById('msg'),btn=document.getElementById('confirmar');
+  const nome=document.getElementById('nome').value.trim();
+  const whatsapp=document.getElementById('whatsapp').value.trim();
+  msg.className='';msg.textContent='';
+  if(!sel.servico||!sel.profissional||!sel.data||!sel.hora){
+    msg.className='erro';msg.textContent='Escolha serviço, profissional, dia e horário para continuar.';return;
+  }
+  if(!nome||whatsapp.replace(/\D/g,'').length<10){
+    msg.className='erro';msg.textContent='Preencha seu nome e um WhatsApp válido com DDD.';return;
+  }
+  btn.disabled=true;btn.textContent='Confirmando…';
+  try{
+    const r=await fetch('/api/agendamentos',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...sel,nome,whatsapp})});
+    if(r.status===409){msg.className='erro';msg.textContent='Esse horário acabou de ser ocupado. Escolha outro, por favor.';return;}
+    if(!r.ok)throw new Error('falha');
+    const dia=new Date(sel.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'});
+    msg.className='ok';
+    msg.innerHTML='<strong>Agendado! ✅</strong><br>'+sel.servico+' com '+sel.profissional+' — '+dia+' às '+sel.hora+'.'+
+      '<br><span class="mut">No produto real, você receberia a confirmação e o lembrete no WhatsApp. '+
+      'Veja seu agendamento aparecendo no <a href="/painel">painel do lojista</a>.</span>';
+    ocupados.push({...sel,nome});sel.hora=null;render();
+  }catch(_){
+    msg.className='erro';msg.textContent='Não consegui confirmar agora. Tente de novo em alguns minutos.';
+  }finally{btn.disabled=false;btn.textContent='Confirmar agendamento';}
+});
+</script>
+</body>
+</html>

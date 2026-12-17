@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel do lojista (demonstração) — VagaCheia</title>
+<meta name="description" content="Painel demonstrativo do lojista no VagaCheia: agenda, clientes, fidelidade e faltas.">
+<style>
+:root{--bg:#0f1419;--card:#171f28;--ink:#f2f5f8;--mut:#9fb0c0;--acc:#ffb020;--acc2:#22c55e;--line:#26323f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px 48px}
+header{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.25rem}.logo span{color:var(--acc)}
+a{color:var(--acc)}
+.demo{display:inline-block;background:#3a2c07;border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700}
+h1{font-size:1.7rem;margin:14px 0 4px}h2{font-size:1.2rem;margin:0 0 12px}
+.mut{color:var(--mut)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+.num{font-size:2rem;font-weight:800}.num small{font-size:.9rem;color:var(--mut);font-weight:400}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-size:.85rem;text-transform:uppercase;letter-spacing:.04em}
+.badge{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:700}
+.b-ok{background:#12261a;color:var(--acc2);border:1px solid #1f4d33}
+.b-warn{background:#3a2c07;color:var(--acc);border:1px solid var(--acc)}
+.barra{height:10px;background:#0c1117;border-radius:999px;overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--acc2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">Vaga<span>Cheia</span></div><a href="/">← voltar</a></header>
+<span class="demo">PAINEL DE DEMONSTRAÇÃO</span>
+<h1>Barbearia do Rafa — painel do lojista</h1>
+<p class="mut">É aqui que o dono vê a agenda sem viver no WhatsApp. Os agendamentos feitos na <a href="/agendar">página pública</a> aparecem aqui de verdade; clientes, fidelidade e faltas abaixo são dados de demonstração. No produto real, esta tela tem login do salão.</p>
+
+<div class="grid">
+  <div class="card" style="margin:0"><div class="mut">Agendamentos recebidos</div><div class="num" id="totalAg">…</div><div class="mut">pela página pública</div></div>
+  <div class="card" style="margin:0"><div class="mut">Faltas no mês (demo)</div><div class="num">5% <small>antes: 12%</small></div><div class="mut">com lembrete automático</div></div>
+  <div class="card" style="margin:0"><div class="mut">Horários recuperados (demo)</div><div class="num">18 <small>≈ R$ 810/mês</small></div><div class="mut">confirmações e remarcações</div></div>
+  <div class="card" style="margin:0"><div class="mut">Clientes fiéis (demo)</div><div class="num">42</div><div class="mut">no programa de fidelidade</div></div>
+</div>
+
+<div class="card">
+  <h2>Agenda — agendamentos pela página pública</h2>
+  <div id="agenda"><p class="mut">Carregando…</p></div>
+</div>
+
+<div class="card">
+  <h2>Clientes e fidelidade <span class="mut">(demonstração)</span></h2>
+  <table>
+    <tr><th>Cliente</th><th>Visitas</th><th>Fidelidade (10 = 1 grátis)</th><th>Status</th></tr>
+    <tr><td>Carlos M.</td><td>23</td><td><div class="barra"><i style="width:80%"></i></div>8/10</td><td><span class="badge b-ok">fiel</span></td></tr>
+    <tr><td>João P.</td><td>11</td><td><div class="barra"><i style="width:30%"></i></div>3/10</td><td><span class="badge b-ok">ativo</span></td></tr>
+    <tr><td>André S.</td><td>6</td><td><div class="barra"><i style="width:60%"></i></div>6/10</td><td><span class="badge b-warn">faltou 2×</span></td></tr>
+    <tr><td>Felipe R.</td><td>17</td><td><div class="barra"><i style="width:100%"></i></div>10/10 — próximo grátis 🎉</td><td><span class="badge b-ok">fiel</span></td></tr>
+  </table>
+  <p class="mut" style="font-size:.9rem">Quem falta sem avisar fica marcado; o lembrete com confirmar/remarcar é o que derruba a falta antes de acontecer.</p>
+</div>
+
+<p class="mut" style="text-align:center;margin-top:24px">Quer isso na sua barbearia ou salão? <a href="/#piloto">Entre nos pilotos gratuitos</a>.</p>
+</div>
+
+<script>
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+fetch('/api/agendamentos').then(r=>r.json()).then(d=>{
+  const lista=d.agendamentos||[];
+  document.getElementById('totalAg').textContent=lista.length;
+  const el=document.getElementById('agenda');
+  if(!lista.length){
+    el.innerHTML='<p class="mut">Nenhum agendamento ainda. Faça um teste na <a href="/agendar">página pública</a> e volte aqui — ele aparece nesta lista.</p>';
+    return;
+  }
+  el.innerHTML='<table><tr><th>Quando</th><th>Cliente</th><th>Serviço</th><th>Profissional</th><th>Status</th></tr>'+
+    lista.map(a=>{
+      const dia=new Date(a.data+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'});
+      return '<tr><td>'+esc(dia)+' · '+esc(a.hora)+'</td><td>'+esc(a.nome)+'</td><td>'+esc(a.servico)+
+        '</td><td>'+esc(a.profissional)+'</td><td><span class="badge b-ok">confirmado</span></td></tr>';
+    }).join('')+'</table>';
+}).catch(()=>{
+  document.getElementById('agenda').innerHTML='<p class="mut">Não consegui carregar a agenda agora. Recarregue a página.</p>';
+});
+</script>
+</body>
+</html>

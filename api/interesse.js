@@ -1,14 +1,13 @@
 // VagaCheia — formulário de piloto
-// Recebe o formulário de piloto e guarda no Upstash Redis (REST).
-// Variáveis de ambiente na Vercel: UPSTASH_REDIS_REST_URL e UPSTASH_REDIS_REST_TOKEN
-// (as mesmas que a integração Upstash da Vercel cria, ou as de um banco gratuito em upstash.com).
-// Sem as variáveis, responde 503 e o formulário mostra erro — nada é perdido em silêncio no cliente.
+// Recebe o formulário de piloto e guarda cada inscrição como arquivo JSON
+// privado no Vercel Blob (store vagacheia-interessados, plano gratuito).
+// A Vercel injeta BLOB_READ_WRITE_TOKEN automaticamente ao conectar o store.
+// Sem o token, responde 503 e o formulário mostra erro — nada é fingido como salvo.
+import { put } from '@vercel/blob';
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ erro: 'metodo' });
-
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return res.status(503).json({ erro: 'sem-banco' });
+  if (!process.env.BLOB_READ_WRITE_TOKEN) return res.status(503).json({ erro: 'sem-banco' });
 
   const b = req.body || {};
   const limpo = (v, max) => String(v ?? '').trim().slice(0, max);
@@ -26,9 +25,14 @@ export default async function handler(req, res) {
     return res.status(400).json({ erro: 'dados' });
   }
 
-  const r = await fetch(`${url}/lpush/vagacheia:interessados/${encodeURIComponent(JSON.stringify(item))}`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!r.ok) return res.status(502).json({ erro: 'banco' });
+  try {
+    const nome = `interessados/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.json`;
+    await put(nome, JSON.stringify(item), {
+      access: 'private',
+      contentType: 'application/json',
+    });
+  } catch {
+    return res.status(502).json({ erro: 'banco' });
+  }
   return res.status(200).json({ ok: true });
 }

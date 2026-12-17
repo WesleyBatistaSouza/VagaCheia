@@ -1,1 +1,10 @@
-{"description":"VagaCheia — landing de validação: agendamento online anti-falta para barbearias e salões pequenos.","name":"vagacheia-validacao","private":true,"type":"module","version":"0.1.0"}
+{
+  "description": "VagaCheia — landing de validação: agendamento online anti-falta para barbearias e salões pequenos.",
+  "name": "vagacheia-validacao",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "dependencies": {
+    "@vercel/blob": "^2.0.0"
+  }
+}

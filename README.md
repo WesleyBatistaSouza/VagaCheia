@@ -16,7 +16,7 @@ os planos previstos e o formulário de interesse no piloto.
 
 - `index.html` — página completa (HTML/CSS/JS puro, sem build e sem dependências)
 - `api/interesse.js` — função serverless (Vercel) que recebe o formulário de
-  piloto e guarda cada inscrição no Upstash Redis, na lista
+  piloto e guarda cada inscrição no Vercel Blob privado
   `vagacheia:interessados`
 - `.env.example` — nomes das variáveis de ambiente necessárias (sem valores)
 

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VagaCheia — agenda online para barbearia e salão, sem falta</title>
+<meta property="og:title" content="VagaCheia — agenda online para barbearia e salão, sem falta">
+<meta property="og:description" content="Agendamento online com lembrete automático de WhatsApp para barbearias e salões pequenos. Menos falta, menos conversa no WhatsApp.">
+<meta property="og:type" content="website">
+<meta name="description" content="Agendamento online com lembrete automático de WhatsApp para barbearias e salões pequenos. Menos falta, menos conversa no WhatsApp. Pilotos gratuitos em Rio das Ostras.">
+<style>
+:root{--bg:#0f1419;--card:#171f28;--ink:#f2f5f8;--mut:#9fb0c0;--acc:#ffb020;--acc2:#22c55e;--line:#26323f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.25rem}.logo span{color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#1a1200;font-weight:700;padding:12px 20px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{filter:brightness(1.07)}
+.hero{padding:48px 0 32px;text-align:center}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--mut);max-width:640px;margin:0 auto 24px;font-size:1.08rem}
+section{padding:36px 0}
+h2{font-size:1.6rem;margin:0 0 18px;text-align:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px}.card p{color:var(--mut);margin:0}
+.price{font-size:2rem;font-weight:800}.price small{font-size:.95rem;color:var(--mut);font-weight:400}
+.destaque{border-color:var(--acc)}
+.calc label{display:block;margin:14px 0 4px;color:var(--mut)}
+.calc input[type=range]{width:100%}
+.result{background:#12261a;border:1px solid #1f4d33;border-radius:12px;padding:16px;margin-top:18px;font-size:1.05rem}
+form{display:grid;gap:12px;max-width:520px;margin:0 auto}
+label.f{color:var(--mut);font-size:.95rem}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0c1117;color:var(--ink);font-size:1rem;margin-top:4px}
+.ok{background:#12261a;border:1px solid #1f4d33;border-radius:12px;padding:16px;text-align:center}
+.erro{background:#2a1414;border:1px solid #5b2626;border-radius:12px;padding:16px;text-align:center}
+footer{padding:32px 0;color:var(--mut);font-size:.9rem;text-align:center;border-top:1px solid var(--line)}
+.mut{color:var(--mut);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Vaga<span>Cheia</span></div>
+  <a class="btn" href="#piloto">Quero ser piloto</a>
+</header>
+
+<div class="hero">
+  <h1>Toda vaga cheia, sem viver no WhatsApp o dia todo</h1>
+  <p>O cliente agenda sozinho pelo seu link, recebe lembrete automático no WhatsApp e confirma ou remarca com um toque. Menos falta, agenda organizada — por menos que dois cortes por mês, com o lembrete já incluído no preço.</p>
+  <a class="btn" href="#piloto">Entrar nos pilotos gratuitos</a>
+  <p class="mut" style="margin-top:12px">Estamos selecionando barbearias e salões de Rio das Ostras e região para testar de graça.</p>
+</div>
+
+<section>
+  <h2>Como funciona</h2>
+  <div class="grid">
+    <div class="card"><h3>1. Seu link de agendamento</h3><p>Você coloca o link na bio do Instagram e no WhatsApp. O cliente escolhe serviço, profissional e horário livre em menos de um minuto — sem baixar app e sem criar conta.</p></div>
+    <div class="card"><h3>2. Lembrete automático</h3><p>Na véspera, o cliente recebe o lembrete no WhatsApp com botão de confirmar ou remarcar. É isso que derruba as faltas sem aviso.</p></div>
+    <div class="card"><h3>3. Você só atende</h3><p>No painel você vê a agenda do dia, quem confirmou, quem faltou e o histórico de cada cliente — incluindo fidelidade, tipo a cada 10 cortes, 1 grátis.</p></div>
+  </div>
+</section>
+
+<section class="calc">
+  <h2>Quanto as faltas custam hoje?</h2>
+  <div class="card" style="max-width:640px;margin:0 auto">
+    <label>Profissionais atendendo: <strong id="profV">3</strong></label>
+    <input type="range" id="prof" min="1" max="10" value="3">
+    <label>Preço médio do serviço: <strong id="ticketV">R$ 45</strong></label>
+    <input type="range" id="ticket" min="25" max="150" step="5" value="45">
+    <label>Faltas por semana (todos juntos): <strong id="faltasV">6</strong></label>
+    <input type="range" id="faltas" min="1" max="30" value="6">
+    <div class="result" id="resultado"></div>
+    <p class="mut" style="font-size:.85rem">Estimativa simples: faltas × preço × 4,33 semanas. Cortar as faltas pela metade é a meta típica com lembrete + confirmação.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Planos (quando lançar)</h2>
+  <div class="grid">
+    <div class="card"><h3>Solo</h3><div class="price">R$ 39,90<small>/mês</small></div><p>1 profissional · lembretes de WhatsApp incluídos · página de agendamento</p></div>
+    <div class="card destaque"><h3>Profissional</h3><div class="price">R$ 59,90<small>/mês</small></div><p>Até 5 profissionais · lembretes incluídos · clientes e fidelidade · relatório de faltas</p></div>
+    <div class="card"><h3>Equipe</h3><div class="price">R$ 89,90<small>/mês</small></div><p>Até 10 profissionais · lembretes incluídos · tudo do Profissional</p></div>
+  </div>
+  <p class="mut">14 dias grátis, sem cartão. Sem fidelidade: cancela quando quiser. Pilotos da fase de validação testam de graça e ajudam a moldar o produto.</p>
+</section>
+
+<section id="piloto">
+  <h2>Quero testar de graça</h2>
+  <p class="mut">Preencha e a gente chama você no WhatsApp para configurar junto, na sua barbearia ou salão.</p>
+  <form id="formPiloto">
+    <label class="f">Nome da barbearia / salão<input name="salao" required maxlength="80" autocomplete="organization"></label>
+    <label class="f">Seu nome<input name="responsavel" required maxlength="80" autocomplete="name"></label>
+    <label class="f">WhatsApp (com DDD)<input name="whatsapp" required inputmode="tel" placeholder="(22) 99999-9999" maxlength="20" autocomplete="tel"></label>
+    <label class="f">Cidade<input name="cidade" required maxlength="60" value="Rio das Ostras"></label>
+    <label class="f">Quantos profissionais atendem?
+      <select name="profissionais"><option>1</option><option selected>2 a 4</option><option>5 a 6</option><option>Mais de 6</option></select></label>
+    <label class="f">Como você agenda hoje?
+      <select name="agendaHoje"><option>WhatsApp pessoal</option><option>Caderno / papel</option><option>Google Agenda</option><option>Outro sistema</option></select></label>
+    <button class="btn" type="submit">Quero ser piloto gratuito</button>
+    <p class="mut" style="font-size:.85rem">Seus dados são usados só para entrar em contato sobre o piloto. Nada de spam.</p>
+    <div id="msg"></div>
+  </form>
+</section>
+
+<footer>VagaCheia — feito em Rio das Ostras/RJ para barbearias e salões pequenos.<br>Produto em fase de validação com pilotos locais.</footer>
+</div>
+
+<script>
+const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+function calc(){
+  const prof=+document.getElementById('prof').value,
+        ticket=+document.getElementById('ticket').value,
+        faltas=+document.getElementById('faltas').value;
+  document.getElementById('profV').textContent=prof;
+  document.getElementById('ticketV').textContent=fmt(ticket);
+  document.getElementById('faltasV').textContent=faltas;
+  const perda=faltas*ticket*4.33, recupera=perda/2;
+  document.getElementById('resultado').innerHTML=
+    'Hoje as faltas levam cerca de <strong>'+fmt(perda)+'/mês</strong>. '+
+    'Cortando pela metade com o lembrete automático, você recupera uns <strong>'+fmt(recupera)+'/mês</strong> — '+
+    'a mensalidade se paga com <strong>'+Math.max(1,Math.ceil(59.9/ticket))+' horário(s) recuperado(s)</strong>.';
+}
+['prof','ticket','faltas'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+calc();
+
+document.getElementById('formPiloto').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const msg=document.getElementById('msg'), btn=e.target.querySelector('button');
+  const dados=Object.fromEntries(new FormData(e.target).entries());
+  const digitos=(dados.whatsapp||'').replace(/\D/g,'');
+  if(digitos.length<10||digitos.length>13){msg.className='erro';msg.textContent='Confira o WhatsApp: precisa ter DDD + número.';return;}
+  btn.disabled=true;btn.textContent='Enviando…';
+  try{
+    const r=await fetch('/api/interesse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
+    if(!r.ok)throw new Error('falha');
+    e.target.reset();
+    msg.className='ok';msg.textContent='Recebido! A gente chama você no WhatsApp para combinar a configuração do piloto. Obrigado!';
+  }catch(_){
+    msg.className='erro';msg.textContent='Não consegui enviar agora. Tente de novo em alguns minutos.';
+  }finally{btn.disabled=false;btn.textContent='Quero ser piloto gratuito';}
+});
+</script>
+</body>
+</html>

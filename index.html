@@ -7,7 +7,7 @@
 <meta property="og:title" content="VagaCheia — agenda online para barbearia e salão, sem falta">
 <meta property="og:description" content="Agendamento online com lembrete automático de WhatsApp para barbearias e salões pequenos. Menos falta, menos conversa no WhatsApp.">
 <meta property="og:type" content="website">
-<meta name="description" content="Agendamento online com lembrete automático de WhatsApp para barbearias e salões pequenos. Menos falta, menos conversa no WhatsApp. Pilotos gratuitos em Rio das Ostras.">
+<meta name="description" content="Agendamento online com lembrete automático de WhatsApp para barbearias e salões pequenos. Menos falta, menos conversa no WhatsApp. Teste grátis em Rio das Ostras.">
 <style>
 :root{--bg:#0f1419;--card:#171f28;--ink:#f2f5f8;--mut:#9fb0c0;--acc:#ffb020;--acc2:#22c55e;--line:#26323f}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
@@ -42,13 +42,13 @@ footer{padding:32px 0;color:var(--mut);font-size:.9rem;text-align:center;border-
 <div class="wrap">
 <header>
   <div class="logo">Vaga<span>Cheia</span></div>
-  <a class="btn" href="#piloto">Quero ser piloto</a>
+  <a class="btn" href="#teste">Quero testar grátis</a>
 </header>
 
 <div class="hero">
   <h1>Toda vaga cheia, sem viver no WhatsApp o dia todo</h1>
   <p>O cliente agenda sozinho pelo seu link, recebe lembrete automático no WhatsApp e confirma ou remarca com um toque. Menos falta, agenda organizada — por menos que dois cortes por mês, com o lembrete já incluído no preço.</p>
-  <a class="btn" href="#piloto">Entrar nos pilotos gratuitos</a>
+  <a class="btn" href="#teste">Entrar no teste grátis</a>
   <p class="mut" style="margin-top:12px">Estamos selecionando barbearias e salões de Rio das Ostras e região para testar de graça.</p>
 </div>
 
@@ -57,7 +57,7 @@ footer{padding:32px 0;color:var(--mut);font-size:.9rem;text-align:center;border-
   <div class="grid">
     <div class="card destaque"><h3>📅 Testar como cliente</h3><p>Página pública de agendamento da barbearia de demonstração: escolha serviço, profissional e horário e confirme — salva de verdade.</p><p style="margin-top:14px"><a class="btn" href="/agendar">Agendar um horário</a></p></div>
     <div class="card destaque"><h3>💈 Ver o painel do lojista</h3><p>A agenda que o dono enxerga: agendamentos recebidos, clientes, fidelidade e faltas. O horário que você marcar aparece lá.</p><p style="margin-top:14px"><a class="btn" href="/painel">Abrir o painel</a></p></div>
-    <div class="card"><h3>🚀 Quero na minha barbearia</h3><p>Planos a partir de R$ 39,90/mês com lembrete incluído — e pilotos gratuitos nesta fase de validação.</p><p style="margin-top:14px"><a class="btn" href="#piloto">Ser piloto gratuito</a></p></div>
+    <div class="card"><h3>🚀 Quero na minha barbearia</h3><p>Planos a partir de R$ 39,90/mês com lembrete incluído — e teste grátis nesta fase de validação.</p><p style="margin-top:14px"><a class="btn" href="#teste">Testar grátis</a></p></div>
   </div>
 </section>
 
@@ -91,13 +91,13 @@ footer{padding:32px 0;color:var(--mut);font-size:.9rem;text-align:center;border-
     <div class="card destaque"><h3>Profissional</h3><div class="price">R$ 59,90<small>/mês</small></div><p>Até 5 profissionais · lembretes incluídos · clientes e fidelidade · relatório de faltas</p></div>
     <div class="card"><h3>Equipe</h3><div class="price">R$ 89,90<small>/mês</small></div><p>Até 10 profissionais · lembretes incluídos · tudo do Profissional</p></div>
   </div>
-  <p class="mut">14 dias grátis, sem cartão. Sem fidelidade: cancela quando quiser. Pilotos da fase de validação testam de graça e ajudam a moldar o produto.</p>
+  <p class="mut">14 dias grátis, sem cartão. Sem fidelidade: cancela quando quiser. Quem entrar no teste usa de graça e ajuda a deixar o produto do jeito que a barbearia precisa.</p>
 </section>
 
-<section id="piloto">
+<section id="teste">
   <h2>Quero testar de graça</h2>
-  <p class="mut">Preencha e a gente chama você no WhatsApp para configurar junto, na sua barbearia ou salão.</p>
-  <form id="formPiloto">
+  <p class="mut">Estamos chamando os primeiros testadores de Rio das Ostras e região: 14 dias grátis, sem cartão. Preencha e a gente chama você no WhatsApp para configurar junto, na sua barbearia ou salão.</p>
+  <form id="formTeste">
     <label class="f">Nome da barbearia / salão<input name="salao" required maxlength="80" autocomplete="organization"></label>
     <label class="f">Seu nome<input name="responsavel" required maxlength="80" autocomplete="name"></label>
     <label class="f">WhatsApp (com DDD)<input name="whatsapp" required inputmode="tel" placeholder="(22) 99999-9999" maxlength="20" autocomplete="tel"></label>
@@ -106,13 +106,13 @@ footer{padding:32px 0;color:var(--mut);font-size:.9rem;text-align:center;border-
       <select name="profissionais"><option>1</option><option selected>2 a 4</option><option>5 a 6</option><option>Mais de 6</option></select></label>
     <label class="f">Como você agenda hoje?
       <select name="agendaHoje"><option>WhatsApp pessoal</option><option>Caderno / papel</option><option>Google Agenda</option><option>Outro sistema</option></select></label>
-    <button class="btn" type="submit">Quero ser piloto gratuito</button>
-    <p class="mut" style="font-size:.85rem">Seus dados são usados só para entrar em contato sobre o piloto. Nada de spam.</p>
+    <button class="btn" type="submit">Quero testar grátis</button>
+    <p class="mut" style="font-size:.85rem">Seus dados são usados só para entrar em contato sobre o teste. Nada de spam.</p>
     <div id="msg"></div>
   </form>
 </section>
 
-<footer>VagaCheia — feito em Rio das Ostras/RJ para barbearias e salões pequenos.<br>Produto em fase de validação com pilotos locais.</footer>
+<footer>VagaCheia — feito em Rio das Ostras/RJ para barbearias e salões pequenos.<br>Produto em fase de teste com barbearias e salões da região.</footer>
 </div>
 
 <script>
@@ -133,7 +133,7 @@ function calc(){
 ['prof','ticket','faltas'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
 calc();
 
-document.getElementById('formPiloto').addEventListener('submit',async e=>{
+document.getElementById('formTeste').addEventListener('submit',async e=>{
   e.preventDefault();
   const msg=document.getElementById('msg'), btn=e.target.querySelector('button');
   const dados=Object.fromEntries(new FormData(e.target).entries());
@@ -144,10 +144,10 @@ document.getElementById('formPiloto').addEventListener('submit',async e=>{
     const r=await fetch('/api/interesse',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)});
     if(!r.ok)throw new Error('falha');
     e.target.reset();
-    msg.className='ok';msg.textContent='Recebido! A gente chama você no WhatsApp para combinar a configuração do piloto. Obrigado!';
+    msg.className='ok';msg.textContent='Recebido! A gente chama você no WhatsApp para combinar a configuração do teste. Obrigado!';
   }catch(_){
     msg.className='erro';msg.textContent='Não consegui enviar agora. Tente de novo em alguns minutos.';
-  }finally{btn.disabled=false;btn.textContent='Quero ser piloto gratuito';}
+  }finally{btn.disabled=false;btn.textContent='Quero testar grátis';}
 });
 </script>
 </body>

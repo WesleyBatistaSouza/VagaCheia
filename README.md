@@ -7,16 +7,16 @@ lembrete automático de WhatsApp e confirma ou remarca com um toque — menos
 falta, menos conversa no WhatsApp.
 
 Esta é a versão pública de validação, feita para gerar um link compartilhável
-(WhatsApp/Instagram dos salões) e captar pilotos gratuitos em Rio das Ostras
+(WhatsApp/Instagram dos salões) e captar testadores para o teste grátis em Rio das Ostras
 e região. Ainda não é o produto completo: não há cobrança, login nem agenda
 funcionando nesta página — há a proposta, a calculadora do custo das faltas,
-os planos previstos e o formulário de interesse no piloto.
+os planos previstos e o formulário de interesse no teste.
 
 ## O que tem aqui
 
 - `index.html` — página completa (HTML/CSS/JS puro, sem build e sem dependências)
 - `api/interesse.js` — função serverless (Vercel) que recebe o formulário de
-  piloto e guarda cada inscrição no Vercel Blob privado
+  teste e guarda cada inscrição no Vercel Blob privado
   `vagacheia:interessados`
 - `.env.example` — nomes das variáveis de ambiente necessárias (sem valores)
 
@@ -74,9 +74,9 @@ LRANGE vagacheia:interessados 0 -1
 ## Limites honestos
 
 - Vercel Hobby é para uso pessoal/não comercial: serve para validar e captar
-  pilotos; para cobrar assinatura, migrar para plano pago ou outra nuvem barata.
+  testadores; para cobrar assinatura, migrar para plano pago ou outra nuvem barata.
 - Nenhum depoimento, número de cliente ou cobrança real nesta página.
-- Os dados do formulário são usados só para contato sobre o piloto.
+- Os dados do formulário são usados só para contato sobre o teste.
 
 ## Planos previstos (quando lançar)
 

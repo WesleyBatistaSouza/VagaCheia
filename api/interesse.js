@@ -1,5 +1,5 @@
-// VagaCheia — formulário de piloto
-// Recebe o formulário de piloto e guarda cada inscrição como arquivo JSON
+// VagaCheia — formulário de teste
+// Recebe o formulário de teste e guarda cada inscrição como arquivo JSON
 // privado no Vercel Blob (store vagacheia-interessados, plano gratuito).
 // A Vercel injeta BLOB_READ_WRITE_TOKEN automaticamente ao conectar o store.
 // Sem o token, responde 503 e o formulário mostra erro — nada é fingido como salvo.
